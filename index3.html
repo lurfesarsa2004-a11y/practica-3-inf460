@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica N°3 - Sitio Web Responsive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo">INF-460 Web</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon" aria-label="Abrir menú">☰</label>
+
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Principal -->
+    <section id="inicio" class="banner">
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80"
+        alt="Banner de desarrollo web"
+        class="banner-img"
+      />
+      <div class="banner-overlay">
+        <div class="container">
+          <h1>Desarrollo Web Front-End Responsive</h1>
+          <p>Sitio estático construido con HTML5 y CSS3 adaptable a escritorio y móviles.</p>
+          <a href="#contacto" class="btn">Contáctanos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Diseño Web Responsive</h3>
+            <p>Interfaces adaptables a distintos tamaños de pantalla con enfoque mobile-first.</p>
+          </article>
+          <article class="card">
+            <h3>Maquetación HTML5 y CSS3</h3>
+            <p>Estructura semántica, accesibilidad y estilos modernos sin dependencias externas.</p>
+          </article>
+          <article class="card">
+            <h3>Optimización Visual</h3>
+            <p>Tipografía limpia, jerarquía clara y componentes listos para producción.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="section section-alt">
+      <div class="container">
+        <h2>Galería</h2>
+        <div class="grid-3">
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Código en pantalla" />
+            <figcaption>Arquitectura Front-End</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Laptop con entorno de desarrollo" />
+            <figcaption>Diseño en Escritorio</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Dispositivo móvil" />
+            <figcaption>Adaptación Móvil</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section">
+      <div class="container contact-layout">
+        <div>
+          <h2>Contacto</h2>
+          <p>Completa el formulario para mostrar tus datos registrados en la sección lateral o inferior.</p>
+
+          <!-- Truco CSS puro con :target o anchor para mostrar datos sin JS obligatorio -->
+          <form id="form-contacto" class="contact-form">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required />
+
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Tu dirección" required />
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+
+            <button type="submit" class="btn">Enviar</button>
+          </form>
+        </div>
+
+        <aside id="datos-enviados" class="result-box" aria-live="polite">
+          <h3>Datos ingresados</h3>
+          <p id="res-estado">Aún no se han enviado datos.</p>
+          <ul class="result-list">
+            <li><strong>Nombre:</strong> <span id="res-nombre">-</span></li>
+            <li><strong>Correo electrónico:</strong> <span id="res-correo">-</span></li>
+            <li><strong>Dirección:</strong> <span id="res-direccion">-</span></li>
+            <li><strong>Mensaje:</strong> <span id="res-mensaje">-</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>UATF - Ingeniería Informática | INF-460 Práctica N°3</p>
+    </div>
+  </footer>
+
+  <!-- Pequeño script opcional para reflejar instantáneamente los valores en la misma página -->
+  <script>
+    const form = document.getElementById("form-contacto");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("res-estado").textContent = "Datos recibidos correctamente:";
+      document.getElementById("res-nombre").textContent = document.getElementById("nombre").value;
+      document.getElementById("res-correo").textContent = document.getElementById("correo").value;
+      document.getElementById("res-direccion").textContent = document.getElementById("direccion").value;
+      document.getElementById("res-mensaje").textContent = document.getElementById("mensaje").value;
+    });
+  </script>
+</body>
+</html>
